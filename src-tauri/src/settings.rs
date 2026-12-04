@@ -230,6 +230,7 @@ pub fn set(key: &str, value: Value) {
 pub(crate) fn merged() -> Cfg {
     let mut m = defaults();
     m.extend(lock().clone());
+    m.insert("pro.active".into(), json!(crate::pro::active())); // computed, never stored: shows / hides the Pro badges and the Buy row
     m
 }
 
@@ -251,6 +252,11 @@ pub fn settings_set(app: tauri::AppHandle, patch: Cfg) -> Cfg {
 pub fn apply_patch(app: &tauri::AppHandle, mut patch: Cfg) -> (Cfg, Result<(), String>) {
     if let Some(v) = patch.get("size").and_then(|v| v.as_f64()) {
         patch.insert("size".into(), json!(v.clamp(80.0, 200.0).round()));
+    }
+    patch.remove("pro.active");
+    let dropped = crate::pro::filter_patch(&mut patch, &merged(), crate::pro::active());
+    if !dropped.is_empty() {
+        eprintln!("settings: {dropped:?} need Pill Pro, not changed");
     }
     let old_keys: Vec<(String, Option<Value>)> = patch.keys().filter(|k| k.starts_with("hotkey.")).map(|k| (k.clone(), raw(k))).collect();
     {

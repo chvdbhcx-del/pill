@@ -66,6 +66,7 @@ mod vpn;
 mod wifi;
 mod phone;
 mod phone_fw;
+mod pro;
 
 fn main() {
     // `pill.exe live start|update|end ...`: a client of the live-activity pipe, nothing of the app starts (liveact.rs)
@@ -103,6 +104,7 @@ fn main() {
             system::init(app);
             vpn::init(app);
             net::init(app);
+            pro::init();
             chat::init(app);
             notes::init(app);
             timers::init(app);

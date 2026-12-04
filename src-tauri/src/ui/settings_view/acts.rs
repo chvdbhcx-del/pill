@@ -269,6 +269,7 @@ impl SettingsView {
             Action::VoiceSetKey => BackendCall::VoiceSetKey { provider: self.model.get_str("voice.provider"), key: v },
             Action::ObsSetPassword => BackendCall::ObsSetPassword { password: v },
             Action::MailSetPassword => BackendCall::MailSetPassword { password: v },
+            Action::ProActivate => BackendCall::ProActivate { key: v },
             _ => return,
         };
         self.call(cx, call, id);

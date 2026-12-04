@@ -735,6 +735,16 @@ pub fn mail_password_saved(lang: Lang, ok: bool) -> Msg {
     }
 }
 
+/// Settings > Pill Pro > Activate: the `pro_activate` reply.
+pub fn pro_activated(lang: Lang, ok: bool, err: &str) -> Msg {
+    if ok {
+        Msg::ok(pick(lang, "Pill Pro активирован. Спасибо за поддержку!", "Pill Pro is active. Thank you for the support!"))
+    } else {
+        let e: String = err.chars().take(160).collect();
+        Msg::bad(format!("{}: {e}", pick(lang, "Ключ не принят", "Key not accepted")))
+    }
+}
+
 pub fn mail_testing(lang: Lang) -> Msg {
     Msg::plain(pick(lang, "Проверяю подключение…", "Testing the connection…"))
 }

@@ -126,6 +126,10 @@ pub enum Action {
     /// Append the program that was in front before the settings to `hideInApps` / `showInApps`.
     HideAddActive,
     ShowAddActive,
+    /// Settings > Pill Pro: check the typed Gumroad license key (`pro_activate`).
+    ProActivate,
+    /// Settings > Pill Pro: the Gumroad page in the browser.
+    ProBuy,
 }
 
 #[derive(Clone, Debug, PartialEq)]

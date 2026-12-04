@@ -112,6 +112,15 @@ pub const PETS: [PetDef; 28] = pets![
     ("sprout", "characters", "Росток", "Sprout", "Листья качаются, от радости распускается цветок", "Leaves sway; a flower blooms when it is happy"),
 ];
 
+/// Pets that come without Pill Pro ("none" too). Every other pet in `PETS` (and the XL size) needs a Pro key to be CHOSEN; a pet that is
+/// already chosen keeps working (the gate is in the backend, `pro.rs`).
+pub const FREE_PETS: [&str; 9] = ["none", "cat", "ghost", "bunny", "robot", "slime", "eyes", "kitty", "drop"];
+
+/// A pet of the shipped registry that needs Pill Pro (pets added at runtime through `PillPets.add` stay free).
+pub fn is_pro_pet(id: &str) -> bool {
+    !FREE_PETS.contains(&id) && PETS.iter().any(|p| p.id == id)
+}
+
 pub const NONE_PET_NAME: Tr = tr("Без питомца", "None");
 pub const NONE_PET_DESC: Tr = tr("Остров без жителей.", "An island with nobody on it.");
 pub const PET_CAPTION: Tr = tr("Питомец", "Pet");

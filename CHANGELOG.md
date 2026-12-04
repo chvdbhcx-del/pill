@@ -4,6 +4,9 @@ All notable changes to Pill. The `## [x.y.z]` sections are used as release notes
 
 ## [Unreleased]
 
+### Added
+- Pill Pro: 20 of the 28 pets and the XL pet size need a Gumroad license key (Settings → Edge and character → Pill Pro); 8 pets and everything else stay free. The key is checked once at `api.gumroad.com` (network feature `license`, only on the Activate click and a 30-day re-check) and stored in `%APPDATA%\pill\pro.json`; a key activated in Glass Widgets counts too. A pet or size you already use keeps working.
+
 ## [0.13.4] - 2026-11-23
 
 ### Highlights
