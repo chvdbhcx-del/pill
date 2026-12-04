@@ -42,10 +42,11 @@ pub enum Feature {
     Setup, // aisetup.rs: user-clicked downloads (fixed host patterns) and loopback calls to Ollama; never goes through request()/enabled()
     Calendar, // liveplus.rs: .ics subscription (https:// or webcal:// in live.calendar.path), gated by `live.calendar`, host = exactly the one in that URL
     Lyrics, // lyrics.rs: LRCLIB lookup of the playing track, gated by `music.lyrics` (off by default), host = lrclib.net only
+    License, // pro.rs: Gumroad license check on the user's "Activate" click (and a 30-day re-check of a saved key); request_checked only, host = api.gumroad.com
 }
 
 const WEATHER_HOSTS: &[&str] = &["api.met.no", "nominatim.openstreetmap.org"];
-static CALLS: [AtomicU64; 6] = [AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0)];
+static CALLS: [AtomicU64; 7] = [AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0)];
 
 impl Feature {
     fn idx(self) -> usize {
@@ -59,6 +60,7 @@ impl Feature {
             Feature::Setup => "aisetup.never", // no such key: request() refuses Setup, aisetup.rs calls request_checked() on a click
             Feature::Calendar => "live.calendar",
             Feature::Lyrics => "music.lyrics",
+            Feature::License => "pro.never", // no such key: request() refuses License, pro.rs calls request_checked()
         }
     }
     fn name(self) -> &'static str {
@@ -69,6 +71,7 @@ impl Feature {
             Feature::Setup => "setup",
             Feature::Calendar => "calendar",
             Feature::Lyrics => "lyrics",
+            Feature::License => "license",
         }
     }
 }
@@ -87,6 +90,7 @@ pub fn allowed_hosts(f: Feature) -> Vec<String> {
         Feature::Setup => Vec::new(), // aisetup.rs passes its own list per call
         Feature::Calendar => crate::liveplus::ics_url_host().into_iter().collect(),
         Feature::Lyrics => vec!["lrclib.net".to_string()],
+        Feature::License => vec!["api.gumroad.com".to_string()],
     }
 }
 

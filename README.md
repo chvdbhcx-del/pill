@@ -137,13 +137,20 @@ All of these are defaults and can be changed or cleared in *Settings → Hotkeys
 | Island theme dark / light, cycle the music view of the pill (silent, while music plays) | not assigned by default |
 | Quit (fixed) | `Ctrl+Alt+Q` |
 
+## Pill Pro
+
+Everything in Pill is free except two extras: 20 of the 28 pets (8 stay free: Cat, Ghost, Bunny, Robot, Slime, Eyes, Kitty, Drop) and
+the XL pet size. Buy a key on [Gumroad](https://chvdbox.gumroad.com/l/widgets-pro) (one key also unlocks Glass Widgets Pro) and paste it
+in *Settings → Edge and character → Pill Pro*. The key is checked once at `api.gumroad.com` and re-checked every 30 days in the background;
+a network error never turns Pro off. A pet you already chose keeps working without a key.
+
 ## Privacy
 
 Network features are **off by default**. Nothing is sent anywhere until you switch a feature on (weather, AI, voice, a calendar subscription link, new-mail notifications). *Settings → AI* and *Settings → Sound and voice* show the hosts those features talk to and how many calls they made. Mail notifications connect only to the IMAP server you type in (TLS on port 993), read only the sender and subject of new messages, never mark anything as read and keep the password encrypted with Windows DPAPI; the calendar link is downloaded every 30 minutes and its address is never logged.
 
 **The one exception is the update check, which is on by default:** about 20 seconds after launch Pill asks GitHub whether a newer release exists. It only checks; installing is always your click, and every update is signed and verified. Turn it off in *Settings → Updates → Check on start*.
 
-The AI setup wizard downloads Ollama or Whisper only when you press its buttons. The microphone is used only while you dictate. Clipboard history stays on your machine and skips password managers and secret-looking text by default. There is no telemetry.
+The AI setup wizard downloads Ollama or Whisper only when you press its buttons. The microphone is used only while you dictate. Clipboard history stays on your machine and skips password managers and secret-looking text by default. A Pill Pro key is sent only to `api.gumroad.com`, when you press Activate and once every 30 days after that. There is no telemetry.
 
 **Pill Phone** (Android) talks to the PC over your local network only, and only while *Settings → Phone → Phone link* is on. The link has **no encryption (no TLS)**: it is meant for a home or office network you trust, each phone is paired by a one-time QR code (valid 5 minutes) and gets its own secret token (the PC keeps only a hash of it); peers outside private address ranges are refused, wrong tokens are rate-limited, a phone can be revoked at any time, file names from the phone are sanitised and programs are never started by a click. Message texts stay in memory and are never logged or written to disk. The protocol is in `docs/phone-protocol.md`.
 

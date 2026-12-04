@@ -212,6 +212,7 @@ inside the taskbar" section of `native-island.md`). The `media.widget.edge` sett
 | `mail_status` | - | `Value` | mail.rs |
 | `mail_set_password` | `password: String` | `bool` | mail.rs |
 | `mail_test` | - | `Value` | mail.rs |
+| `pro_activate` | `key: String` | `Value` | pro.rs |
 | `profile_save` | `name: String` | `Value` | settings.rs |
 | `profile_apply` | `name: String` | `Value` | settings.rs |
 | `profile_delete` | `name: String` | `Value` | settings.rs |

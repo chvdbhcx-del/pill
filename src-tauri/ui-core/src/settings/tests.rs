@@ -320,7 +320,7 @@ const OLD_KEYS: [&str; 196] = [
 ];
 
 // The ids of the rows that write no key (buttons, backend toggles, widgets) in that schema.
-const OLD_UNSTORED: [&str; 42] = [
+const OLD_UNSTORED: [&str; 44] = [
     "character.reactions", "general.autostart", "behavior.hideAddActive",
     "behavior.showAddActive", "search.everything", "general.backup",
     "general.wizard", "hotkeys.launcher", "modules.profiles",
@@ -328,7 +328,7 @@ const OLD_UNSTORED: [&str; 42] = [
     "live.notifications.allow", "mail.password", "live.mail.test", "live.local.test",
     "live.agents.snippets", "live.obs.password", "clipboard.private",
     "clipboard.wipe", "sound.play", "voice.key",
-    "voice.test-mic", "voice.test-service", "phone.link",
+    "voice.test-mic", "voice.test-service", "phone.link", "pro.key", "pro.buy",
     "phone.devices", "phone.apps", "pcs.link", "pcs.devices", "ai.key",
     "ai.list", "ai.test", "aisetup.intro",
     "aisetup.whisper", "aisetup.cloud-voice", "aisetup.chat",
@@ -717,9 +717,9 @@ fn the_music_widget_rows_default_to_off_and_to_the_bottom_left_corner() {
 fn rows_per_page() {
     let counts: BTreeMap<&str, usize> = schema().pages.iter().map(|p| (p.id, p.rows().count())).collect();
     eprintln!("rows per page: {counts:?}");
-    // the 211 rows of the old 16 pages, minus the two dropped as duplicates (the two "cloud" buttons that only jumped to a section next to them) and the three switches merged into another (`MERGED`), plus the live-preview switch, the screen-edge choices (edge, side and follow-the-active-window) and the four rows of the music widget
+    // the 211 rows of the old 16 pages, minus the two dropped as duplicates (the two "cloud" buttons that only jumped to a section next to them) and the three switches merged into another (`MERGED`), plus the live-preview switch, the screen-edge choices (edge, side and follow-the-active-window) and the four rows of the music widget, plus the two Pill Pro rows (key, buy) on the edge page
     let expect = [
-        ("look", 20), ("edge", 7), ("tabs", 3),
+        ("look", 20), ("edge", 9), ("tabs", 3),
         ("weather", 6), ("media", 18), ("voice", 12), ("clipboard", 10), ("capture", 12), ("tools", 18),
         ("notifications", 20), ("calendar", 14),
         ("phone", 18), ("ai", 14),

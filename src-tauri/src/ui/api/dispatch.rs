@@ -224,6 +224,7 @@ pub fn dispatch(app: &AppHandle, cmd: &str, v: &Value, caller: &str, body: Optio
         "uninstall_open_panel" => ok(uninstall::uninstall_open_panel(app.clone())),
         "uninstall_open_backups" => ok(uninstall::uninstall_open_backups()),
         "hotkeys_reload" => res(hotkeys::hotkeys_reload(app.clone())),
+        "pro_activate" => ok(crate::pro::pro_activate(a.req("key")?)),
         "obs_status" => ok(obs::obs_status()),
         "obs_set_password" => ok(obs::obs_set_password(app.clone(), a.req("password")?)),
         "obs_reveal" => ok(obs::obs_reveal(a.req("path")?)),

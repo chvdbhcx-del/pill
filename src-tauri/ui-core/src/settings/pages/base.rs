@@ -5,6 +5,11 @@ use crate::settings::schema::*;
 use crate::settings::tr::{same, tr, Tr};
 use serde_json::{json, Value};
 
+pub const PRO_NOTE: Tr = tr(
+    "Pro открывает всех 28 питомцев и размер XL; 8 питомцев и всё остальное в Pill бесплатны. Один ключ работает и в Glass Widgets. Уже выбранный питомец остаётся и без ключа.",
+    "Pro unlocks all 28 pets and the XL size; 8 pets and everything else in Pill are free. One key works in Glass Widgets too. A pet you already chose stays without a key.",
+);
+
 pub fn character() -> Page {
     let mut p = page(
         "character",
@@ -41,6 +46,22 @@ pub fn character() -> Page {
                     toggle("pet.keepDuringMusic", tr("Оставаться во время музыки", "Stay while music plays"), tr("Выключите, чтобы питомец уходил, пока играет музыка", "Turn off and the pet steps aside while music plays"), true)
                         .visible(Cond::Ne("pet", json!("none")))
                         .kw(&["music", "музыка", "pet", "питомец"]),
+                ],
+            ),
+            group_note(
+                tr("Pill Pro", "Pill Pro"),
+                PRO_NOTE,
+                vec![
+                    secret(
+                        "pro.key",
+                        tr("Ключ лицензии", "License key"),
+                        tr("Ключ из письма Gumroad после покупки. Проверяется один раз на api.gumroad.com, дальше Pro работает без сети.", "The key from the Gumroad email after the purchase. Checked once at api.gumroad.com, then Pro works offline."),
+                        tr("XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX", "XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"),
+                        Action::ProActivate,
+                    )
+                    .kw(&["pro", "license", "key", "лицензия", "ключ", "gumroad", "купить", "buy"]),
+                    button("pro.buy", tr("Купить Pill Pro", "Buy Pill Pro"), tr("Страница на Gumroad, около $4", "The Gumroad page, about $4"), tr("Купить", "Buy"), Action::ProBuy, ButtonStyle::Normal)
+                        .kw(&["pro", "buy", "купить", "gumroad"]),
                 ],
             ),
         ],

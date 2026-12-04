@@ -16,6 +16,7 @@ impl SettingsView {
         let (cv, p) = (d.cv, d.p);
         let sections = self.model.pets.sections(d.lang);
         let cur = self.model.get_str("pet");
+        let pro = self.model.get_bool("pro.active");
         let side = if self.model.get_str("pet.side") == "left" { Side::Left } else { Side::Right };
         let size = Size::parse(&self.model.get_str("pet.size"));
         let ring = self.focus_ring_for(fid);
@@ -43,7 +44,11 @@ impl SettingsView {
                         self.card_frame(d, k, r, on, &c.name, &c.id);
                         let stage = Rect::new(r.x + 9.0, r.y + 9.0, r.w - 18.0, STAGE_H);
                         self.paint_stage(d, stage, &c.id, state, side, size);
-                        self.card_text(d, r, &c.name, &c.desc);
+                        if pickers::is_pro_pet(&c.id) && !pro {
+                            self.card_text(d, r, &c.name, &format!("PRO · {}", c.desc));
+                        } else {
+                            self.card_text(d, r, &c.name, &c.desc);
+                        }
                         if ring.0 && ring.1 && self.pets.focus_i == ci {
                             cv.focus_ring(r, 14.0, p.accent, 1.0);
                         }

@@ -207,6 +207,7 @@ pub(super) fn edge(p: &mut Pool) -> Page {
         vec![
             part(vec![p.note(tr("Край острова", "Island edge"), reactions, &["character", "character.liquid", "character.reactions"])], vec![]),
             part(vec![p.sec(tr("Питомец", "Pet"), &["pet", "pet.side", "pet.size", "pet.keepDuringMusic"])], vec![]),
+            part(vec![p.note(tr("Pill Pro", "Pill Pro"), super::base::PRO_NOTE, &["pro.key", "pro.buy"])], vec![]),
         ],
     )
 }

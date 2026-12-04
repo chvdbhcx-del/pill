@@ -33,6 +33,7 @@ pub enum BackendCall {
     MediaDevices,
     MediaCaptureDevices,
     OpenLink { url: String },
+    ProActivate { key: String },
     SoundPlay { tone: String },
     // clipboard
     ClipStatus,
@@ -136,6 +137,7 @@ impl BackendCall {
             MediaDevices => "media_devices",
             MediaCaptureDevices => "media_capture_devices",
             OpenLink { .. } => "chat_open_link",
+            ProActivate { .. } => "pro_activate",
             SoundPlay { .. } => "sound_play",
             ClipStatus => "clip_status",
             ClipPause { .. } => "clip_pause",
@@ -207,6 +209,7 @@ impl BackendCall {
             HotkeySet { action, combo } => json!({ "action": action, "combo": combo }),
             PillAddActiveApp { key } => json!({ "key": key }),
             OpenLink { url } => json!({ "url": url }),
+            ProActivate { key } => json!({ "key": key }),
             SoundPlay { tone } => json!({ "tone": tone }),
             ClipPause { paused } => json!({ "paused": paused }),
             AisetupWhisperInstall { model } => json!({ "model": model }),
@@ -241,6 +244,9 @@ impl BackendCall {
 
 /// The call a stateless button action starts. Actions that need a flow (update check/install, wipe confirmation, text
 /// fields that carry a value, the "later" button) return None: `flows.rs` / `model.rs` build their calls.
+/// The Gumroad page of Pill Pro (one product for Pill and Glass Widgets).
+pub const PRO_BUY_URL: &str = "https://chvdbox.gumroad.com/l/widgets-pro";
+
 pub fn action_call(action: Action) -> Option<BackendCall> {
     use BackendCall as C;
     Some(match action {
@@ -263,9 +269,10 @@ pub fn action_call(action: Action) -> Option<BackendCall> {
         Action::MailTest => C::MailTest,
         Action::LiveActTest => C::LiveActTest,
         Action::NotifAllow => C::NotifRequest,
+        Action::ProBuy => C::OpenLink { url: PRO_BUY_URL.into() },
         Action::HideAddActive => C::PillAddActiveApp { key: "hideInApps".into() },
         Action::ShowAddActive => C::PillAddActiveApp { key: "showInApps".into() },
-        Action::WeatherSearch | Action::AiSetKey | Action::VoiceSetKey | Action::VoiceRemoveKey | Action::ObsSetPassword | Action::MailSetPassword | Action::ProfileSave => return None,
+        Action::WeatherSearch | Action::AiSetKey | Action::VoiceSetKey | Action::VoiceRemoveKey | Action::ObsSetPassword | Action::MailSetPassword | Action::ProfileSave | Action::ProActivate => return None,
     })
 }
 

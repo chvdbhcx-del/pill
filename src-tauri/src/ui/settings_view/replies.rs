@@ -199,6 +199,14 @@ impl SettingsView {
                     self.row_message(&tag, m);
                 }
             }
+            C::ProActivate { .. } => {
+                let ok = v.get("ok").and_then(Value::as_bool).unwrap_or(false);
+                let err = v.get("error").and_then(Value::as_str).unwrap_or("");
+                self.row_message(&tag, flows::pro_activated(lang, ok, err));
+                if ok {
+                    self.call(cx, C::SettingsGet, "");
+                }
+            }
             C::MailSetPassword { .. } => {
                 let ok = v.get("ok").and_then(Value::as_bool).unwrap_or(false);
                 self.row_message(&tag, flows::mail_password_saved(lang, ok));

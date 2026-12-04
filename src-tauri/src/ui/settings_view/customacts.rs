@@ -35,7 +35,12 @@ impl SettingsView {
                 }
             }
             Act::PetCard(id) => {
-                if self.model.pets.select(&id).is_some() {
+                if pill_ui_core::settings::pickers::is_pro_pet(&id) && !self.model.get_bool("pro.active") && self.model.get_str("pet") != id {
+                    // a Pro pet without a key: show the Pill Pro rows instead of a pick the backend would refuse
+                    self.goto = Some(super::Goto { row_id: "pro.key".to_string(), title: String::new(), quiet: true });
+                    self.row_message("pro.key", FMsg::warn(if lang.code() == "ru" { "Этот питомец входит в Pill Pro" } else { "This pet is part of Pill Pro" }));
+                    self.sync_page();
+                } else if self.model.pets.select(&id).is_some() {
                     if let Ok(calls) = self.model.try_set("pet", json!(id)) {
                         self.run(cx, calls);
                     }
