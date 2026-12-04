@@ -14,7 +14,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 /// The Gumroad product (its "product_id"); one product for Pill and Glass Widgets.
-pub const GUMROAD_PRODUCT_ID: &str = "";
+pub const GUMROAD_PRODUCT_ID: &str = "sv3FFsMHpSlxUxh836aTPQ==";
 const VERIFY_URL: &str = "https://api.gumroad.com/v2/licenses/verify";
 const RECHECK_SECS: i64 = 30 * 24 * 3600;
 
